@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04140d">
+<meta name="description" content="A Christmas birthday card for Jessica, with a little Halloween hiding inside.">
+<title>Happy Birthday, Jessica</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='36' r='24' fill='%23e8762a'/%3E%3Cpath d='M14 22 40 4l14 12-6 2 4 8z' fill='%23c8202a'/%3E%3Ccircle cx='50' cy='22' r='5' fill='%23fcf8e7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-intro">
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ============ INTRO: snowy doorstep ============ -->
+<section id="intro" class="scene intro" aria-labelledby="introTitle">
+  <div class="string-lights intro-lights" id="introLights" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="stars" id="stars"></div>
+    
+    <div class="mid-sky" aria-hidden="true">
+      <svg class="bat b1" viewBox="0 0 64 28"><path d="M2 16 C 10 4, 20 6, 26 14 C 28 6, 34 2, 40 1 C 38 8, 42 12, 48 14 C 56 8, 62 10, 62 16 C 54 16, 52 22, 48 26 C 44 20, 40 20, 36 24 C 32 19, 28 19, 24 24 C 20 20, 14 18, 2 16Z" fill="#120e1c" stroke="#9d90c4" stroke-width="1.2"/><circle cx="31" cy="12" r="1.3" fill="#f3d58c"/><circle cx="36" cy="12" r="1.3" fill="#f3d58c"/></svg>
+      <svg class="bat b2" viewBox="0 0 64 28"><path d="M2 16 C 10 4, 20 6, 26 14 C 28 6, 34 2, 40 1 C 38 8, 42 12, 48 14 C 56 8, 62 10, 62 16 C 54 16, 52 22, 48 26 C 44 20, 40 20, 36 24 C 32 19, 28 19, 24 24 C 20 20, 14 18, 2 16Z" fill="#120e1c" stroke="#9d90c4" stroke-width="1.2"/></svg>
+      <svg class="bat b3" viewBox="0 0 64 28"><path d="M2 16 C 10 4, 20 6, 26 14 C 28 6, 34 2, 40 1 C 38 8, 42 12, 48 14 C 56 8, 62 10, 62 16 C 54 16, 52 22, 48 26 C 44 20, 40 20, 36 24 C 32 19, 28 19, 24 24 C 20 20, 14 18, 2 16Z" fill="#120e1c" stroke="#9d90c4" stroke-width="1.2"/></svg>
+    </div>
+    <svg class="hills" viewBox="0 0 1200 300" preserveAspectRatio="none">
+      <path d="M0 190 C 180 120, 330 170, 520 140 S 880 90, 1200 160 L1200 300 L0 300Z" fill="#0a2419"/>
+      <path d="M0 230 C 220 180, 420 230, 640 200 S 980 170, 1200 215 L1200 300 L0 300Z" fill="#0d2e20"/>
+      <path d="M0 262 C 260 236, 520 270, 760 250 S 1040 236, 1200 258 L1200 300 L0 300Z" fill="#123a29"/>
+    </svg>
+    <svg class="pines" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax meet">
+      <g fill="#071d13">
+        <path d="M90 400 L90 330 L60 330 L100 270 L74 270 L110 210 L86 210 L120 150 L154 210 L130 210 L166 270 L140 270 L180 330 L150 330 L150 400Z"/>
+        <path d="M1080 400 L1080 340 L1054 340 L1090 286 L1066 286 L1100 232 L1078 232 L1110 180 L1142 232 L1120 232 L1154 286 L1130 286 L1166 340 L1140 340 L1140 400Z"/>
+        <path d="M230 400 L230 360 L212 360 L236 322 L220 322 L242 284 L230 284 L250 246 L270 284 L258 284 L280 322 L264 322 L288 360 L270 360 L270 400Z" opacity=".8"/>
+      </g>
+      <g fill="#e9dcc0" opacity=".18">
+        <path d="M86 210 L120 150 L154 210 L140 204 L120 176 L100 204Z"/>
+        <path d="M1078 232 L1110 180 L1142 232 L1128 226 L1110 200 L1092 226Z"/>
+      </g>
+    </svg>
+  </div>
+
+  <header class="intro-copy">
+    <p class="eyebrow">December 25 &middot; A birthday card</p>
+    <h1 id="introTitle"><span class="script">For Jessica</span></h1>
+    <p class="intro-sub">Something cozy is waiting in the snow.<br>Something spooky is waiting inside.</p>
+  </header>
+
+  <div class="doorstep">
+    <button class="pumpkin-btn" id="introPumpkin" type="button" aria-label="Jack-o'-lantern in a Santa hat. Tap it.">
+      <svg class="pumpkin" viewBox="0 0 200 190" aria-hidden="true">
+        <defs>
+          <radialGradient id="pg" cx="42%" cy="38%" r="70%">
+            <stop offset="0" stop-color="#ffb05a"/>
+            <stop offset=".55" stop-color="#f07f2c"/>
+            <stop offset="1" stop-color="#b8471a"/>
+          </radialGradient>
+          <radialGradient id="glowg" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/>
+            <stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="hatg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e23a42"/>
+            <stop offset="1" stop-color="#9c1420"/>
+          </linearGradient>
+        </defs>
+        <ellipse class="pglow" cx="100" cy="120" rx="96" ry="70" fill="url(#glowg)"/>
+        <ellipse cx="100" cy="176" rx="70" ry="9" fill="#000" opacity=".35"/>
+        <path d="M96 62 C 94 48, 100 40, 108 36 C 106 46, 108 54, 106 62Z" fill="#4d6b2a"/>
+        <ellipse cx="58" cy="118" rx="30" ry="56" fill="#c9531d"/>
+        <ellipse cx="142" cy="118" rx="30" ry="56" fill="#c9531d"/>
+        <ellipse cx="78" cy="118" rx="32" ry="60" fill="#e06a22"/>
+        <ellipse cx="122" cy="118" rx="32" ry="60" fill="#e06a22"/>
+        <ellipse cx="100" cy="118" rx="36" ry="62" fill="url(#pg)"/>
+        <path d="M84 64 C 80 100, 80 140, 86 174" stroke="#a8431a" stroke-width="2" fill="none" opacity=".45"/>
+        <path d="M116 64 C 120 100, 120 140, 114 174" stroke="#a8431a" stroke-width="2" fill="none" opacity=".45"/>
+        <g class="pface" fill="#3a1608">
+          <path d="M70 104 L88 96 L84 116Z"/>
+          <path d="M130 104 L112 96 L116 116Z"/>
+          <path d="M100 116 L92 128 L108 128Z"/>
+          <path d="M66 136 Q 74 132 80 140 Q 88 132 94 140 Q 100 130 106 140 Q 114 132 120 140 Q 128 132 134 136 Q 126 156 100 156 Q 76 156 66 136Z"/>
+        </g>
+        <g class="pface-glow" fill="#ffd36b">
+          <path d="M73 105 L85 99 L82 113Z"/>
+          <path d="M127 105 L115 99 L118 113Z"/>
+          <path d="M70 139 Q 100 146 130 139 Q 122 152 100 152 Q 79 152 70 139Z" opacity=".9"/>
+        </g>
+        <ellipse cx="78" cy="132" rx="7" ry="4" fill="#ff8f7a" opacity=".45"/>
+        <ellipse cx="124" cy="132" rx="7" ry="4" fill="#ff8f7a" opacity=".45"/>
+        <!-- santa hat -->
+        <g class="santa-hat">
+          <path d="M62 66 C 60 40, 84 18, 118 16 C 146 14, 160 30, 150 44 C 142 36, 128 40, 122 50 C 112 44, 80 50, 70 68Z" fill="url(#hatg)"/>
+          <path d="M118 16 C 146 14, 160 30, 150 44 C 146 38 140 38 134 40 C 142 30 134 20 118 16Z" fill="#fff" opacity=".12"/>
+          <rect x="54" y="58" width="92" height="18" rx="9" fill="#fcf8e7"/>
+          <rect x="54" y="68" width="92" height="8" rx="4" fill="#e6dcc0" opacity=".7"/>
+          <circle cx="150" cy="46" r="11" fill="#fcf8e7"/>
+          <circle cx="147" cy="43" r="4" fill="#fff"/>
+        </g>
+      </svg>
+    </button>
+
+    <button class="gift-btn" id="gift" type="button" aria-label="Unwrap Jessica's present">
+      <span class="gift-halo" aria-hidden="true"></span>
+      <svg class="gift" viewBox="0 0 260 250" aria-hidden="true">
+        <defs>
+          <linearGradient id="boxg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0b4a32"/>
+            <stop offset="1" stop-color="#02261a"/>
+          </linearGradient>
+          <linearGradient id="lidg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0f5a3d"/>
+            <stop offset="1" stop-color="#063523"/>
+          </linearGradient>
+          <linearGradient id="rib" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#f3d58c"/>
+            <stop offset=".5" stop-color="#fff1c2"/>
+            <stop offset="1" stop-color="#c9a04e"/>
+          </linearGradient>
+          <linearGradient id="bowg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e23a42"/>
+            <stop offset="1" stop-color="#9c1420"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="130" cy="236" rx="104" ry="11" fill="#000" opacity=".38"/>
+        <g class="gift-body">
+          <rect x="34" y="92" width="192" height="140" rx="10" fill="url(#boxg)"/>
+          <rect x="34" y="92" width="192" height="140" rx="10" fill="none" stroke="#d8b86a" stroke-opacity=".25"/>
+          <rect x="116" y="92" width="28" height="140" fill="url(#rib)"/>
+          <rect x="34" y="150" width="192" height="16" fill="url(#rib)" opacity=".0"/>
+          <!-- little holly on box -->
+          <g transform="translate(62 196)">
+            <ellipse cx="0" cy="0" rx="11" ry="6" fill="#1f6b43" transform="rotate(-30)"/>
+            <ellipse cx="16" cy="4" rx="11" ry="6" fill="#2a8254" transform="rotate(25)"/>
+            <circle cx="6" cy="8" r="3.2" fill="#c8202a"/>
+            <circle cx="12" cy="11" r="3.2" fill="#a8181f"/>
+          </g>
+        </g>
+        <g class="gift-lid">
+          <rect x="22" y="66" width="216" height="38" rx="9" fill="url(#lidg)"/>
+          <rect x="22" y="66" width="216" height="38" rx="9" fill="none" stroke="#e6cc86" stroke-opacity=".35"/>
+          <rect x="116" y="66" width="28" height="38" fill="url(#rib)"/>
+          <rect x="22" y="70" width="216" height="3" fill="#fff" opacity=".08"/>
+        </g>
+        <g class="gift-bow">
+          <path d="M128 66 C 100 30, 52 30, 58 56 C 62 74, 104 74, 128 66Z" fill="url(#bowg)"/>
+          <path d="M132 66 C 160 30, 208 30, 202 56 C 198 74, 156 74, 132 66Z" fill="url(#bowg)"/>
+          <path d="M70 50 C 84 42, 104 48, 116 60" stroke="#ff7a80" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>
+          <path d="M190 50 C 176 42, 156 48, 144 60" stroke="#ff7a80" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>
+          <path d="M124 70 C 112 92, 98 104, 84 112 L98 116 C 112 104, 122 90, 130 76Z" fill="#b3191f"/>
+          <path d="M136 70 C 148 92, 162 104, 176 112 L162 116 C 148 104, 138 90, 130 76Z" fill="#c8202a"/>
+          <circle cx="130" cy="66" r="11" fill="#d4262f"/>
+          <circle cx="127" cy="63" r="3.5" fill="#ff8a8f" opacity=".7"/>
+        </g>
+        <g class="gift-tag" transform="translate(168 150) rotate(8)">
+          <path d="M0 0 H54 L66 14 L54 28 H0 Z" fill="#fcf8e7"/>
+          <circle cx="9" cy="14" r="2.6" fill="#8a6a2a"/>
+          <text x="34" y="19" text-anchor="middle" font-family="Great Vibes, cursive" font-size="17" fill="#8e1620">Jessica</text>
+        </g>
+      </svg>
+    </button>
+
+    <div class="ghost-peek" id="ghostPeek" aria-hidden="true">
+      <svg viewBox="0 0 120 140">
+        <defs>
+          <linearGradient id="ghg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#e6e2f2"/>
+          </linearGradient>
+        </defs>
+        <path d="M20 130 V62 C20 26, 40 10, 60 10 C80 10, 100 26, 100 62 V130 C94 122, 88 122, 82 130 C76 138, 70 138, 64 130 C58 122, 52 122, 46 130 C40 138, 32 138, 20 130Z" fill="url(#ghg)"/>
+        <ellipse cx="46" cy="62" rx="6" ry="8" fill="#1d1a2b"/>
+        <ellipse cx="74" cy="62" rx="6" ry="8" fill="#1d1a2b"/>
+        <circle cx="48" cy="59" r="2" fill="#fff"/>
+        <circle cx="76" cy="59" r="2" fill="#fff"/>
+        <ellipse cx="38" cy="76" rx="6" ry="3.5" fill="#f5a3b5" opacity=".7"/>
+        <ellipse cx="82" cy="76" rx="6" ry="3.5" fill="#f5a3b5" opacity=".7"/>
+        <path d="M52 76 Q60 84 68 76" stroke="#1d1a2b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- tiny santa hat -->
+        <path d="M40 26 C 44 8, 66 0, 84 8 C 76 12, 74 18, 76 24 C 64 18, 50 20, 44 30Z" fill="#c8202a"/>
+        <rect x="36" y="22" width="44" height="9" rx="4.5" fill="#fcf8e7"/>
+        <circle cx="84" cy="9" r="5" fill="#fcf8e7"/>
+      </svg>
+    </div>
+  </div>
+
+  <p class="hint" id="introHint"><span class="hint-dot"></span> Tap the present to unwrap it</p>
+  <p class="sr-only" id="pumpkinNote" aria-live="polite"></p>
+</section>
+
+<!-- ============ THE CARD ============ -->
+<main id="card" class="card-world" hidden>
+  <div class="string-lights" aria-hidden="true" id="lights"></div>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <p class="eyebrow gold">Happy Birthday</p>
+    <h2 id="heroTitle" class="script big">Jessica</h2>
+    <p class="hero-sub">A Christmas birthday, with a little Halloween hiding inside.</p>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 320 120">
+        <g class="bat b1"><path d="M0 10 C 6 2, 12 4, 16 10 C 18 4, 22 2, 26 0 C 25 6, 28 8, 32 10 C 27 12, 26 16, 24 20 C 21 15, 19 15, 16 18 C 13 15, 11 15, 8 20 C 6 16, 5 12, 0 10Z" fill="#1a1426" stroke="#8d7fb0" stroke-width="1"/></g>
+        <g transform="translate(150 30)">
+          <path d="M-10 60 V30 C-10 10, 0 0, 10 0 C 20 0, 30 10, 30 30 V60 C 26 55, 22 55, 18 60 C 14 65, 10 65, 6 60 C 2 55, -4 55, -10 60Z" fill="#f7f5ff"/>
+          <circle cx="3" cy="28" r="3" fill="#1d1a2b"/><circle cx="17" cy="28" r="3" fill="#1d1a2b"/>
+          <path d="M6 37 Q10 41 14 37" stroke="#1d1a2b" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="bat b2" transform="translate(250 20) scale(.7)"><path d="M0 10 C 6 2, 12 4, 16 10 C 18 4, 22 2, 26 0 C 25 6, 28 8, 32 10 C 27 12, 26 16, 24 20 C 21 15, 19 15, 16 18 C 13 15, 11 15, 8 20 C 6 16, 5 12, 0 10Z" fill="#1a1426" stroke="#8d7fb0" stroke-width="1"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Letter -->
+  <section class="panel letter-panel" aria-labelledby="letterTitle">
+    <div class="envelope" id="envelope">
+      <button class="seal-btn" id="seal" type="button" aria-expanded="false" aria-controls="letter" aria-label="Open the birthday letter">
+        <span class="env-back" aria-hidden="true"></span>
+        <span class="env-flap" aria-hidden="true"></span>
+        <span class="env-front" aria-hidden="true"></span>
+        <span class="wax" aria-hidden="true">
+          <svg viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="34" fill="#8e1620"/>
+            <circle cx="40" cy="40" r="34" fill="none" stroke="#c8202a" stroke-width="3"/>
+            <circle cx="40" cy="40" r="26" fill="none" stroke="#f0c9a0" stroke-opacity=".45" stroke-width="1.5"/>
+            <path d="M40 20 C 46 30, 54 32, 52 44 C 50 54, 42 58, 40 58 C 38 58, 30 54, 28 44 C 26 32, 34 30, 40 20Z" fill="#f3d58c"/>
+            <path d="M40 26 V52" stroke="#8e1620" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="env-label">A letter for Jessica</span>
+        <span class="env-cta">Tap the seal to open</span>
+      </button>
+
+      <article class="letter" id="letter" aria-hidden="true">
+        <div class="letter-inner">
+          <p class="letter-kicker">December 25</p>
+          <h3 id="letterTitle" class="script">Happy Birthday, Jessica</h3>
+          <p>Some birthdays arrive quietly. Yours arrives on Christmas, wrapped in snow, candlelight, and a little mischief.</p>
+          <p>This card is for you. It's warm like the holidays, and a little spooky, because the things you love deserve a place in the celebration.</p>
+          <p>Thank you for being my best friend. I hope this year is kind to you, full of laughter, cozy evenings, and just enough Halloween to keep things interesting.</p>
+          <p>Happy birthday. I hope today feels as special as you are.</p>
+          <p class="sign">With love,<br><span class="script">your best friend</span></p>
+          <div class="letter-deco" aria-hidden="true">
+            <svg viewBox="0 0 120 28"><path d="M4 14 H44" stroke="#c9a04e" stroke-width="1"/><path d="M76 14 H116" stroke="#c9a04e" stroke-width="1"/><g transform="translate(60 14)"><ellipse cx="-7" cy="0" rx="8" ry="4" fill="#1f6b43" transform="rotate(-25 -7 0)"/><ellipse cx="7" cy="0" rx="8" ry="4" fill="#2a8254" transform="rotate(25 7 0)"/><circle cx="-2" cy="4" r="2.4" fill="#c8202a"/><circle cx="3" cy="5" r="2.4" fill="#a8181f"/></g></svg>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Ornaments -->
+  <section class="panel" aria-labelledby="ornTitle">
+    <div class="panel-head">
+      <p class="eyebrow gold">Tap each one</p>
+      <h3 id="ornTitle">Ornaments with a wish inside</h3>
+      <p class="panel-sub">Five little wishes are hanging here. A sixth surprise is waiting further down.</p>
+    </div>
+    <div class="garland" id="garland"></div>
+    <p class="wish-pop" id="wishPop" role="status" aria-live="polite">Tap an ornament to read its wish.</p>
+    <p class="found" id="foundCount">0 of 5 wishes found</p>
+  </section>
+
+  <!-- Cake -->
+  <section class="panel cake-panel" aria-labelledby="cakeTitle">
+    <div class="panel-head">
+      <p class="eyebrow gold">Make a wish</p>
+      <h3 id="cakeTitle">Blow out the candles</h3>
+      <p class="panel-sub" id="cakeSub">Tap each candle, or blow them all out at once.</p>
+    </div>
+    <div class="cake-stage">
+      <div class="cake-glow" id="cakeGlow" aria-hidden="true"></div>
+      <svg class="cake" viewBox="0 0 340 300" role="img" aria-label="Birthday cake with a jack-o'-lantern face and three candles">
+        <defs>
+          <linearGradient id="frost" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffdf4"/>
+            <stop offset="1" stop-color="#f3e6c8"/>
+          </linearGradient>
+          <linearGradient id="tier" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f7ecd2"/>
+            <stop offset="1" stop-color="#e7d3aa"/>
+          </linearGradient>
+          <radialGradient id="flameg" cx="50%" cy="70%" r="60%">
+            <stop offset="0" stop-color="#fff7d6"/>
+            <stop offset=".45" stop-color="#ffc857"/>
+            <stop offset="1" stop-color="#ff7a1a"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="170" cy="282" rx="140" ry="12" fill="#000" opacity=".35"/>
+        <ellipse cx="170" cy="270" rx="132" ry="16" fill="#d9c28f"/>
+        <ellipse cx="170" cy="266" rx="132" ry="16" fill="#f6ecd4"/>
+        <!-- bottom tier -->
+        <path d="M52 196 H288 V258 C288 268, 52 268, 52 258Z" fill="url(#tier)"/>
+        <ellipse cx="170" cy="196" rx="118" ry="16" fill="#fbf4e2"/>
+        <!-- top tier -->
+        <path d="M86 128 H254 V196 C254 206, 86 206, 86 196Z" fill="url(#frost)"/>
+        <ellipse cx="170" cy="128" rx="84" ry="13" fill="#fffdf6"/>
+        <!-- drips -->
+        <path d="M86 128 C 86 150, 98 150, 100 136 C 104 160, 118 158, 120 138 C 126 166, 140 162, 142 140 C 150 158, 160 156, 164 138 C 170 164, 184 162, 188 138 C 196 158, 208 156, 212 136 C 220 160, 234 156, 236 136 C 242 150, 254 148, 254 128 Z" fill="#c8202a"/>
+        <path d="M52 196 C 52 214, 64 214, 66 202 C 72 222, 84 220, 86 204 C 94 226, 108 222, 110 204 C 118 220, 130 218, 134 202 C 142 224, 156 222, 160 202 C 168 220, 180 220, 184 202 C 192 224, 206 220, 210 202 C 218 220, 230 218, 234 204 C 242 222, 256 220, 258 202 C 266 216, 278 214, 280 202 C 286 212, 288 208, 288 196Z" fill="#0b4a32"/>
+        <!-- jack face on cake -->
+        <g fill="#3a1608" opacity=".88">
+          <path d="M132 160 L148 152 L144 170Z"/>
+          <path d="M208 160 L192 152 L196 170Z"/>
+          <path d="M170 170 L163 180 L177 180Z"/>
+          <path d="M140 186 Q 150 182 156 188 Q 163 181 170 188 Q 177 181 184 188 Q 192 182 200 186 Q 192 200 170 200 Q 148 200 140 186Z"/>
+        </g>
+        <ellipse cx="146" cy="180" rx="6" ry="3" fill="#e58a8a" opacity=".5"/>
+        <ellipse cx="194" cy="180" rx="6" ry="3" fill="#e58a8a" opacity=".5"/>
+        <!-- candles -->
+        <g class="candle" data-candle="0" transform="translate(124 0)">
+          <rect x="-6" y="78" width="12" height="50" rx="3" fill="#fcf8e7"/>
+          <path d="M-6 88 l12 6 M-6 100 l12 6 M-6 112 l12 6" stroke="#c8202a" stroke-width="3"/>
+          <rect x="-1" y="70" width="2" height="9" fill="#2a2118"/>
+          <g class="flame"><ellipse cx="0" cy="58" rx="7" ry="13" fill="url(#flameg)"/><ellipse cx="0" cy="61" rx="3" ry="6" fill="#fffbe8"/></g>
+          <g class="smoke"><path d="M0 68 C -6 58, 6 52, 0 42 C -5 34, 4 28, 0 20" stroke="#d9d3c7" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+        </g>
+        <g class="candle" data-candle="1" transform="translate(170 0)">
+          <rect x="-6" y="70" width="12" height="58" rx="3" fill="#0f5a3d"/>
+          <path d="M-6 82 l12 6 M-6 94 l12 6 M-6 106 l12 6" stroke="#f3d58c" stroke-width="3"/>
+          <rect x="-1" y="62" width="2" height="9" fill="#2a2118"/>
+          <g class="flame"><ellipse cx="0" cy="50" rx="7" ry="13" fill="url(#flameg)"/><ellipse cx="0" cy="53" rx="3" ry="6" fill="#fffbe8"/></g>
+          <g class="smoke"><path d="M0 60 C -6 50, 6 44, 0 34 C -5 26, 4 20, 0 12" stroke="#d9d3c7" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+        </g>
+        <g class="candle" data-candle="2" transform="translate(216 0)">
+          <rect x="-6" y="78" width="12" height="50" rx="3" fill="#fcf8e7"/>
+          <path d="M-6 88 l12 6 M-6 100 l12 6 M-6 112 l12 6" stroke="#c8202a" stroke-width="3"/>
+          <rect x="-1" y="70" width="2" height="9" fill="#2a2118"/>
+          <g class="flame"><ellipse cx="0" cy="58" rx="7" ry="13" fill="url(#flameg)"/><ellipse cx="0" cy="61" rx="3" ry="6" fill="#fffbe8"/></g>
+          <g class="smoke"><path d="M0 68 C -6 58, 6 52, 0 42 C -5 34, 4 28, 0 20" stroke="#d9d3c7" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+        </g>
+      </svg>
+      <!-- invisible hit targets over candles -->
+      <button class="candle-hit" data-candle="0" type="button" aria-label="Blow out the left candle" style="left:31%;top:8%"></button>
+      <button class="candle-hit" data-candle="1" type="button" aria-label="Blow out the middle candle" style="left:50%;top:4%"></button>
+      <button class="candle-hit" data-candle="2" type="button" aria-label="Blow out the right candle" style="left:69%;top:8%"></button>
+
+      <div class="cake-ghost" id="cakeGhost" aria-hidden="true">
+        <svg viewBox="0 0 140 160">
+          <path d="M24 150 V70 C24 30, 46 12, 70 12 C94 12, 116 30, 116 70 V150 C108 140, 100 140, 92 150 C84 160, 76 160, 68 150 C60 140, 52 140, 44 150 C36 160, 30 158, 24 150Z" fill="#f7f5ff"/>
+          <ellipse cx="54" cy="70" rx="6.5" ry="9" fill="#1d1a2b"/>
+          <ellipse cx="86" cy="70" rx="6.5" ry="9" fill="#1d1a2b"/>
+          <circle cx="56" cy="67" r="2.2" fill="#fff"/>
+          <circle cx="88" cy="67" r="2.2" fill="#fff"/>
+          <ellipse cx="44" cy="86" rx="7" ry="4" fill="#f5a3b5" opacity=".75"/>
+          <ellipse cx="96" cy="86" rx="7" ry="4" fill="#f5a3b5" opacity=".75"/>
+          <path d="M60 86 Q70 96 80 86" stroke="#1d1a2b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M46 30 C 52 6, 80 -2, 104 10 C 94 16, 92 24, 94 32 C 80 24, 60 26, 52 38Z" fill="#c8202a"/>
+          <rect x="40" y="26" width="58" height="11" rx="5.5" fill="#fcf8e7"/>
+          <circle cx="104" cy="11" r="6.5" fill="#fcf8e7"/>
+          <!-- tiny present -->
+          <g transform="translate(52 104)">
+            <rect x="0" y="6" width="36" height="26" rx="3" fill="#0b4a32"/>
+            <rect x="15" y="6" width="6" height="26" fill="#f3d58c"/>
+            <path d="M18 6 C 8 -4, 2 2, 8 8 C 12 10, 16 8, 18 6Z" fill="#c8202a"/>
+            <path d="M18 6 C 28 -4, 34 2, 28 8 C 24 10, 20 8, 18 6Z" fill="#c8202a"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="cake-actions">
+      <button class="btn" id="blowAll" type="button">Blow them all out</button>
+      <button class="btn ghost" id="relight" type="button" hidden>Light them again</button>
+    </div>
+    <p class="wish-made" id="wishMade" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- Hidden haunt -->
+  <section class="panel haunt-panel" aria-labelledby="hauntTitle">
+    <div class="panel-head">
+      <p class="eyebrow gold">Psst</p>
+      <h3 id="hauntTitle">Something is hiding in the dark</h3>
+      <p class="panel-sub">The jack-o'-lantern from the doorstep followed you in. Tap it three times.</p>
+    </div>
+    <button class="haunt-pumpkin" id="hauntPumpkin" type="button" aria-label="Tap the jack-o'-lantern. It likes being tapped.">
+      <svg class="pumpkin" viewBox="0 0 200 190" aria-hidden="true">
+        <use href="#pumpkinArt"/>
+      </svg>
+      <span class="tap-pips" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <div class="haunt-reveal" id="hauntReveal" hidden>
+      <div class="haunt-ghost" aria-hidden="true">
+        <svg viewBox="0 0 140 160">
+          <path d="M24 150 V70 C24 30, 46 12, 70 12 C94 12, 116 30, 116 70 V150 C108 140, 100 140, 92 150 C84 160, 76 160, 68 150 C60 140, 52 140, 44 150 C36 160, 30 158, 24 150Z" fill="#f7f5ff"/>
+          <ellipse cx="54" cy="70" rx="6.5" ry="9" fill="#1d1a2b"/>
+          <ellipse cx="86" cy="70" rx="6.5" ry="9" fill="#1d1a2b"/>
+          <circle cx="56" cy="67" r="2.2" fill="#fff"/>
+          <circle cx="88" cy="67" r="2.2" fill="#fff"/>
+          <ellipse cx="44" cy="86" rx="7" ry="4" fill="#f5a3b5" opacity=".75"/>
+          <ellipse cx="96" cy="86" rx="7" ry="4" fill="#f5a3b5" opacity=".75"/>
+          <ellipse cx="70" cy="92" rx="8" ry="6" fill="#1d1a2b"/>
+        </svg>
+      </div>
+      <p class="boo script">Boo!</p>
+      <p class="haunt-line">Just kidding. Mostly.</p>
+      <p class="haunt-wish">Happy Birthday, Jessica. May your year be full of cozy nights, good stories, and the delicious kind of spooky.</p>
+    </div>
+  </section>
+
+  <footer class="finale">
+    <p class="script">Happy Birthday, Jessica</p>
+    <p>From your best friend</p>
+    <button class="btn ghost" id="replay" type="button">Watch it again</button>
+  </footer>
+</main>
+
+<!-- reusable pumpkin art -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pumpkinArt" viewBox="0 0 200 190">
+    <ellipse cx="100" cy="120" rx="96" ry="70" fill="#ffb347" opacity=".28"/>
+    <ellipse cx="100" cy="176" rx="70" ry="9" fill="#000" opacity=".35"/>
+    <path d="M96 62 C 94 48, 100 40, 108 36 C 106 46, 108 54, 106 62Z" fill="#4d6b2a"/>
+    <ellipse cx="58" cy="118" rx="30" ry="56" fill="#c9531d"/>
+    <ellipse cx="142" cy="118" rx="30" ry="56" fill="#c9531d"/>
+    <ellipse cx="78" cy="118" rx="32" ry="60" fill="#e06a22"/>
+    <ellipse cx="122" cy="118" rx="32" ry="60" fill="#e06a22"/>
+    <ellipse cx="100" cy="118" rx="36" ry="62" fill="#f08a32"/>
+    <g fill="#3a1608">
+      <path d="M70 104 L88 96 L84 116Z"/>
+      <path d="M130 104 L112 96 L116 116Z"/>
+      <path d="M100 116 L92 128 L108 128Z"/>
+      <path d="M66 136 Q 74 132 80 140 Q 88 132 94 140 Q 100 130 106 140 Q 114 132 120 140 Q 128 132 134 136 Q 126 156 100 156 Q 76 156 66 136Z"/>
+    </g>
+    <g fill="#ffd36b">
+      <path d="M73 105 L85 99 L82 113Z"/>
+      <path d="M127 105 L115 99 L118 113Z"/>
+      <path d="M70 139 Q 100 146 130 139 Q 122 152 100 152 Q 79 152 70 139Z" opacity=".9"/>
+    </g>
+    <g>
+      <path d="M62 66 C 60 40, 84 18, 118 16 C 146 14, 160 30, 150 44 C 142 36, 128 40, 122 50 C 112 44, 80 50, 70 68Z" fill="#c8202a"/>
+      <rect x="54" y="58" width="92" height="18" rx="9" fill="#fcf8e7"/>
+      <circle cx="150" cy="46" r="11" fill="#fcf8e7"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="flash" id="flash" aria-hidden="true"></div>
+<div class="bats-layer" id="batsLayer" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="color:#fcf8e7;padding:2rem;text-align:center">This birthday card needs JavaScript for the surprises. Happy Birthday, Jessica.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
