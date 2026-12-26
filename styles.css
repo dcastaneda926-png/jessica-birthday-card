@@ -61,8 +61,8 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offs
 }
 .sky{position:absolute;inset:0;z-index:0;pointer-events:none}
 .moon{
-  position:absolute; top:15%; right:7%;
-  width:62px;height:62px;border-radius:50%;
+  position:absolute; top:27%; right:5%;
+  width:54px;height:54px;border-radius:50%;
   background:radial-gradient(circle at 35% 35%, #fff8e4, #f0dfb0 55%, #d9c48a);
   box-shadow:0 0 40px 10px rgba(240,220,160,.28), 0 0 120px 30px rgba(240,220,160,.12);
 }
