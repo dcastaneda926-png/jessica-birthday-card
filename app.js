@@ -237,11 +237,11 @@
 
   /* ---------- ornaments ---------- */
   const wishes = [
-    { kind: "bauble", color: "#c8202a", wish: "May this year be full of cozy nights and warm light." },
-    { kind: "pumpkin", color: "#e8762a", wish: "May every good scare make you laugh." },
-    { kind: "star", color: "#e0c27a", wish: "May your birthday feel as special as you are." },
-    { kind: "ghost", color: "#f4f1ff", wish: "Here's to another year of being wonderfully you." },
-    { kind: "bauble", color: "#0f5a3d", wish: "May the candles carry a wish worth keeping." },
+    { kind: "bauble", color: "#c8202a", wish: "Jessica, you make every day feel like Christmas morning. I love you so much." },
+    { kind: "pumpkin", color: "#e8762a", wish: "Even the spookiest night is sweeter with you in it, Jess." },
+    { kind: "star", color: "#e0c27a", wish: "Happy birthday, Jessica. You are so loved, today and always." },
+    { kind: "ghost", color: "#f4f1ff", wish: "You're my favorite person to laugh with, and my favorite little haunt." },
+    { kind: "bauble", color: "#0f5a3d", wish: "No matter the season, I'm so lucky you're my best friend." },
   ];
   const garland = $("#garland");
   const wishPop = $("#wishPop");

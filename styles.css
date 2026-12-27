@@ -44,7 +44,7 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offs
 .vignette{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45) 100%)}
 
 .script{font-family:var(--script);font-weight:400;letter-spacing:.01em}
-.eyebrow{font-family:var(--caps);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#f0e2b8;margin:0 0 .4rem}
+.eyebrow{font-family:var(--caps);font-size:.95rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#f7ecc8;margin:0 0 .4rem}
 .eyebrow.gold{color:var(--gold)}
 
 /* ---------- INTRO ---------- */
@@ -61,7 +61,7 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offs
 }
 .sky{position:absolute;inset:0;z-index:0;pointer-events:none}
 .moon{
-  position:absolute; top:27%; right:5%;
+  position:absolute; top:34%; right:3%;
   width:54px;height:54px;border-radius:50%;
   background:radial-gradient(circle at 35% 35%, #fff8e4, #f0dfb0 55%, #d9c48a);
   box-shadow:0 0 40px 10px rgba(240,220,160,.28), 0 0 120px 30px rgba(240,220,160,.12);
@@ -76,13 +76,13 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offs
 .intro-copy{position:relative;z-index:2;text-align:center;padding-top:46px;margin-bottom:0}
 .moon{z-index:0}
 .intro h1{position:relative;z-index:1}
-.intro h1{margin:.1rem 0 .3rem;line-height:1}
+.intro h1{margin:.1rem 0 .3rem;line-height:1;padding-top:.18em}
 .intro h1 .script{
   font-size:clamp(3.6rem, 16vw, 6.4rem);
   color:var(--cream);
   text-shadow:0 2px 0 rgba(0,0,0,.25), 0 0 30px rgba(224,194,122,.25);
 }
-.intro-sub{margin:.2rem auto 0;max-width:22rem;font-size:1.2rem;line-height:1.35;color:#efe6cf;font-style:italic}
+.intro-sub{margin:.2rem auto 0;max-width:24rem;font-size:1.35rem;font-weight:500;line-height:1.35;color:#fbf3df;font-style:italic}
 
 .doorstep{
   position:relative;z-index:2;
@@ -147,9 +147,10 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offs
   margin:0;
   display:inline-flex;align-items:center;gap:.55rem;
   font-family:var(--sans);
-  font-size:.86rem;
+  font-size:1.2rem;
+  font-weight:550;
   letter-spacing:.02em;
-  color:#f6edd6;
+  color:#fff8e6;
   background:rgba(252,248,231,.08);
   border:1px solid rgba(224,194,122,.35);
   padding:.55rem .95rem;
@@ -191,7 +192,7 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offs
   color:var(--cream);
   text-shadow:0 0 40px rgba(224,194,122,.22);
 }
-.hero-sub{margin:.4rem auto 0;max-width:26rem;font-size:1.25rem;font-style:italic;color:#efe4c8;line-height:1.35}
+.hero-sub{margin:.4rem auto 0;max-width:28rem;font-size:1.4rem;font-weight:500;font-style:italic;color:#fbf3df;line-height:1.35}
 .hero-art{margin-top:6px}
 .hero-art svg{width:min(320px, 80%);height:auto}
 .bat{animation:batbob 3s ease-in-out infinite}
@@ -209,7 +210,7 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offs
 }
 .panel-head{text-align:center;margin-bottom:8px}
 .panel h3{margin:.1rem 0 .3rem;font-weight:600;font-size:1.7rem;letter-spacing:.01em}
-.panel-sub{margin:0 auto;max-width:28rem;color:#e7dcc0;font-size:1.08rem;line-height:1.4}
+.panel-sub{margin:0 auto;max-width:28rem;color:#f3ead2;font-size:1.24rem;font-weight:500;line-height:1.4}
 
 /* envelope + letter */
 .envelope{position:relative;display:flex;flex-direction:column;align-items:center}
@@ -271,10 +272,11 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offs
   z-index:5;
   text-align:center;
   font-family:var(--sans);
-  font-size:.78rem;
-  letter-spacing:.08em;
+  font-size:1rem;
+  font-weight:650;
+  letter-spacing:.06em;
   text-transform:uppercase;
-  color:#6a5430;
+  color:#4a3818;
 }
 .envelope.open .env-flap{transform:rotateX(180deg)}
 .envelope.open .seal-btn{
@@ -347,15 +349,22 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offs
 .orn.found .orn-glow{opacity:1}
 .wish-pop{
   min-height:3.4em;
-  margin:8px auto 0;
+  margin:14px auto 0;
   max-width:32rem;
   text-align:center;
-  font-size:1.25rem;
-  font-style:italic;
-  color:var(--cream);
-  line-height:1.35;
+  font-family:var(--serif);
+  font-size:1.75rem;
+  font-weight:600;
+  font-style:normal;
+  color:#fffaf0;
+  line-height:1.32;
+  text-shadow:0 1px 0 rgba(0,0,0,.35);
+  padding:14px 16px;
+  border-radius:18px;
+  background:rgba(252,248,231,.08);
+  border:1px solid rgba(224,194,122,.32);
 }
-.found{text-align:center;margin:.2rem 0 0;font-family:var(--sans);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.found{text-align:center;margin:.7rem 0 0;font-family:var(--sans);font-size:1rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#f3d58c}
 
 /* cake */
 .cake-stage{position:relative;width:min(100%, 380px);margin:6px auto 0;aspect-ratio:340/300}
@@ -399,8 +408,8 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offs
 .cake-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .btn{
   font-family:var(--sans);
-  font-size:.92rem;
-  font-weight:560;
+  font-size:1.08rem;
+  font-weight:650;
   letter-spacing:.01em;
   color:#1a140c;
   background:linear-gradient(180deg, #f6e3ad, #d7b56a);
@@ -418,7 +427,7 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offs
   border:1px solid rgba(224,194,122,.45);
   box-shadow:none;
 }
-.wish-made{min-height:1.6em;text-align:center;margin:.7rem 0 0;font-size:1.25rem;font-style:italic;color:#f6e7c2}
+.wish-made{min-height:1.6em;text-align:center;margin:.7rem 0 0;font-size:1.55rem;font-weight:600;color:#fff6df}
 
 /* haunt */
 .haunt-panel{text-align:center;overflow:hidden}
@@ -438,12 +447,12 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offs
 .haunt-ghost{width:110px;margin:0 auto}
 .haunt-ghost svg{width:100%;height:auto;animation:peek 3.4s ease-in-out infinite}
 .boo{font-size:3.4rem;margin:.1rem 0 0;color:var(--cream);line-height:1}
-.haunt-line{margin:.1rem 0;font-style:italic;color:#f0d9a0;font-size:1.2rem}
-.haunt-wish{margin:.4rem auto 0;max-width:28rem;font-size:1.2rem;line-height:1.4}
+.haunt-line{margin:.1rem 0;font-style:italic;font-weight:500;color:#f8e6b4;font-size:1.38rem}
+.haunt-wish{margin:.4rem auto 0;max-width:30rem;font-size:1.38rem;font-weight:500;line-height:1.4;color:#fff8ea}
 
 .finale{text-align:center;padding:18px 8px 8px}
 .finale .script{font-size:clamp(2.6rem, 10vw, 3.8rem);margin:0;color:var(--cream)}
-.finale p{margin:.2rem 0 1rem;color:#e7dcc0;font-style:italic;font-size:1.15rem}
+.finale p{margin:.2rem 0 1rem;color:#f3ead2;font-style:italic;font-weight:500;font-size:1.32rem}
 
 /* effects */
 .flash{position:fixed;inset:0;background:#fff6df;opacity:0;pointer-events:none;z-index:8;transition:opacity .3s ease}
@@ -459,7 +468,8 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offs
   border:1px solid rgba(224,194,122,.4);
   padding:.7rem 1rem;
   border-radius:14px;
-  font-size:1.05rem;
+  font-size:1.18rem;
+  font-weight:550;
   opacity:0;
   pointer-events:none;
   z-index:9;
@@ -530,3 +540,12 @@ body.haunted .vignette{background:radial-gradient(ellipse at center, transparent
 
 .letter .letter-body{text-align:left;hyphens:manual;overflow-wrap:break-word}
 .letter h3{overflow-wrap:break-word}
+
+@media (min-width: 760px){
+  .wish-pop{font-size:1.95rem}
+  .wish-made{font-size:1.7rem}
+}
+@media (max-width: 360px){
+  .eyebrow{font-size:.88rem;letter-spacing:.14em}
+  .wish-pop{font-size:1.55rem}
+}
