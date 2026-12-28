@@ -175,17 +175,18 @@
     }
   }
 
-  function releaseBats(count) {
+  function releaseBats(count, scare) {
     if (reduce) return;
     const layer = $("#batsLayer");
     for (let i = 0; i < count; i++) {
       const b = document.createElement("div");
-      b.className = "fly-bat";
-      b.style.top = 6 + Math.random() * 30 + "%";
+      b.className = scare ? "fly-bat scare-bat" : "fly-bat";
+      b.style.top = (scare ? 2 + Math.random() * 78 : 6 + Math.random() * 30) + "%";
       b.style.left = "-8%";
-      b.style.animationDuration = 1.6 + Math.random() * 0.8 + "s";
-      b.style.animationDelay = i * 0.12 + "s";
-      b.innerHTML = '<svg viewBox="0 0 64 28" width="46" height="22"><path d="M2 16 C 10 4, 20 6, 26 14 C 28 6, 34 2, 40 1 C 38 8, 42 12, 48 14 C 56 8, 62 10, 62 16 C 54 16, 52 22, 48 26 C 44 20, 40 20, 36 24 C 32 19, 28 19, 24 24 C 20 20, 14 18, 2 16Z" fill="#0c0914" stroke="#c9bce8" stroke-width="1.4"/></svg>';
+      b.style.animationDuration = (scare ? 0.9 + Math.random() * 0.7 : 1.6 + Math.random() * 0.8) + "s";
+      b.style.animationDelay = i * (scare ? 0.045 : 0.12) + "s";
+      const size = scare ? 54 + Math.round(Math.random() * 46) : 46;
+      b.innerHTML = '<svg viewBox="0 0 64 28" width="' + size + '" height="' + Math.round(size * 22 / 46) + '"><path d="M2 16 C 10 4, 20 6, 26 14 C 28 6, 34 2, 40 1 C 38 8, 42 12, 48 14 C 56 8, 62 10, 62 16 C 54 16, 52 22, 48 26 C 44 20, 40 20, 36 24 C 32 19, 28 19, 24 24 C 20 20, 14 18, 2 16Z" fill="#0c0914" stroke="#c9bce8" stroke-width="1.4"/></svg>';
       layer.appendChild(b);
       setTimeout(() => b.remove(), 5000);
     }
@@ -384,14 +385,20 @@
     toast.classList.remove("show");
     document.body.classList.add("haunted");
     const flash = $("#flash");
-    flash.classList.add("on");
-    setTimeout(() => flash.classList.remove("on"), 180);
-    releaseBats(8);
+    if (!reduce) {
+      card.classList.remove("enter");
+      flash.classList.add("scare");
+      document.body.classList.add("scare-shake");
+      buzz([40, 50, 70, 40, 90]);
+      releaseBats(22, true);
+    }
     setTimeout(() => {
-      document.body.classList.remove("haunted");
+      document.body.classList.remove("haunted", "scare-shake");
+      flash.classList.remove("scare", "on");
       reveal.hidden = false;
+      reveal.closest(".haunt-panel").classList.add("revealed");
       reveal.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-    }, reduce ? 0 : 900);
+    }, reduce ? 0 : 1150);
   });
 
   /* ---------- replay ---------- */
