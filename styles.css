@@ -474,6 +474,36 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offs
 .finale .script{font-size:clamp(2.6rem, 10vw, 3.8rem);margin:0;color:var(--cream)}
 .finale p{margin:.2rem 0 1rem;color:#f3ead2;font-style:italic;font-weight:500;font-size:1.32rem}
 
+/* closing note from David */
+.closing-note{
+  max-width:30rem;
+  margin:.4rem auto 1.6rem;
+  padding:22px 20px 24px;
+  border-radius:20px;
+  background:linear-gradient(180deg, rgba(252,248,231,.10), rgba(252,248,231,.04));
+  border:1px solid rgba(224,194,122,.45);
+  box-shadow:0 14px 34px rgba(0,0,0,.28), inset 0 0 0 1px rgba(252,248,231,.05);
+}
+.finale .closing-note .closing-heading{
+  font-size:clamp(2.9rem, 11vw, 3.9rem);
+  line-height:1.15;
+  margin:0 0 .35rem;
+  font-style:normal;
+  color:#fffaf0;
+  text-shadow:0 0 16px rgba(255,246,223,.28);
+}
+.finale .closing-note .closing-body{
+  margin:0 auto;
+  max-width:26rem;
+  font-family:var(--serif);
+  font-style:normal;
+  font-weight:600;
+  font-size:1.6rem;
+  line-height:1.4;
+  color:#fffaf0;
+  text-shadow:0 1px 0 rgba(0,0,0,.3);
+}
+
 /* effects */
 .flash{position:fixed;inset:0;background:#fff6df;opacity:0;pointer-events:none;z-index:8;transition:opacity .3s ease}
 .flash.on{opacity:.55}
